@@ -1,7 +1,7 @@
 // src/components/StreamOverlay.tsx
 import { useEffect, useRef } from "react";
 import type { GameState } from "../types/game";
-import { Heart, Clock, Trophy, Vote, Zap, Shield, Fire, Snowflake } from "lucide-react";
+import { Heart, Clock, Trophy, Vote, Zap, Shield, Siren as Fire, Snowflake } from "lucide-react";
 import confetti from "canvas-confetti";
 import { getRankColor } from "../types/game";
 import { isEventActive } from "../data/mini_events";
