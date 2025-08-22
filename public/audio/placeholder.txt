@@ -1,0 +1,39 @@
+# Audio Files Directory
+
+This directory should contain the following audio files for the enhanced TikTok Word Battle game:
+
+## Music Themes (looping background music)
+- ocean-theme.mp3
+- fantasy-theme.mp3
+- cyber-theme.mp3
+- nature-theme.mp3
+- space-theme.mp3
+- music-theme.mp3
+- apocalypse-theme.mp3
+- cosmic-theme.mp3
+
+## Sound Effects
+- correct.mp3 - Correct guess sound
+- wrong.mp3 - Wrong guess sound
+- critical.mp3 - Critical hit sound
+- boss-hit.mp3 - Boss takes damage
+- boss-attack.mp3 - Boss attacks players
+- boss-death.mp3 - Boss defeated
+- gift.mp3 - Gift received
+- gift-storm.mp3 - Gift storm activated
+- level-up.mp3 - Level up/rank up
+- combo.mp3 - Combo multiplier
+- event-start.mp3 - Mini event starts
+- victory.mp3 - Victory fanfare
+- defeat.mp3 - Defeat sound
+
+## Voice Announcements
+The game uses the Web Speech API for voice announcements, so no additional files are needed for:
+- "CRITICAL HIT!"
+- "BOSS ENRAGED!"
+- "VICTORY!"
+- "MEGA BOSS INCOMING!"
+- etc.
+
+## Note
+For development/testing, the game will gracefully handle missing audio files and continue to function without sound.

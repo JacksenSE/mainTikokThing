@@ -1,8 +1,76 @@
 // src/data/bosses.ts
-import { Boss } from '../types/game';
+import { Boss, BossAbility } from '../types/game';
+
+// 🆕 Boss Abilities
+const BOSS_ABILITIES: Record<string, BossAbility[]> = {
+  kraken: [
+    {
+      id: 'tidal_wave',
+      name: 'Tidal Wave',
+      description: 'Drains 50 points from 3 random players',
+      cooldownMs: 45000,
+      effect: 'drain_points',
+      power: 50
+    },
+    {
+      id: 'ink_cloud',
+      name: 'Ink Cloud',
+      description: 'Stuns all guessing for 5 seconds',
+      cooldownMs: 60000,
+      effect: 'stun_guessing',
+      power: 5000
+    }
+  ],
+  dragon: [
+    {
+      id: 'fire_breath',
+      name: 'Fire Breath',
+      description: 'Drains 75 points from 2 random players',
+      cooldownMs: 40000,
+      effect: 'drain_points',
+      power: 75
+    },
+    {
+      id: 'roar',
+      name: 'Intimidating Roar',
+      description: 'Scrambles the secret word display',
+      cooldownMs: 50000,
+      effect: 'scramble_word',
+      power: 10000
+    }
+  ],
+  cyberlord: [
+    {
+      id: 'system_hack',
+      name: 'System Hack',
+      description: 'Stuns guessing for 4 seconds',
+      cooldownMs: 35000,
+      effect: 'stun_guessing',
+      power: 4000
+    },
+    {
+      id: 'data_drain',
+      name: 'Data Drain',
+      description: 'Drains 30 points from 5 random players',
+      cooldownMs: 45000,
+      effect: 'drain_points',
+      power: 30
+    }
+  ]
+};
+
+// 🆕 Critical Words (deal 3x damage)
+const CRITICAL_WORDS: Record<string, string[]> = {
+  kraken: ['tsunami', 'leviathan', 'maelstrom', 'abyss'],
+  dragon: ['inferno', 'phoenix', 'volcano', 'blaze'],
+  cyberlord: ['matrix', 'quantum', 'neural', 'digital'],
+  'nature-guardian': ['ancient', 'primordial', 'sacred', 'eternal'],
+  'space-commander': ['supernova', 'galaxy', 'cosmos', 'infinity'],
+  'music-maestro': ['symphony', 'crescendo', 'harmony', 'virtuoso']
+};
 
 export const BOSSES: Boss[] = [
-  // --- existing bosses ---
+  // --- existing bosses enhanced ---
   {
     id: 'kraken',
     name: 'The Deep Kraken',
@@ -12,6 +80,9 @@ export const BOSSES: Boss[] = [
     icon: '🐙',
     color: '#0ea5e9',
     description: 'Ancient ruler of the deep seas',
+    abilities: BOSS_ABILITIES.kraken,
+    themeMusic: '/audio/ocean-theme.mp3',
+    criticalWords: CRITICAL_WORDS.kraken,
     wordPool: [
       'ocean','wave','whale','shark','coral','deep','abyss','tide','seaweed','dolphin',
       'turtle','jellyfish','octopus','starfish','submarine','shipwreck','treasure','pearl',
@@ -31,6 +102,9 @@ export const BOSSES: Boss[] = [
     icon: '🐲',
     color: '#ef4444',
     description: 'Fire-breathing beast of ancient magic',
+    abilities: BOSS_ABILITIES.dragon,
+    themeMusic: '/audio/fantasy-theme.mp3',
+    criticalWords: CRITICAL_WORDS.dragon,
     wordPool: [
       'dragon','fire','flame','magic','spell','wizard','witch','castle','kingdom','quest',
       'sword','shield','armor','knight','hero','legend','myth','fairy','elf','dwarf',
@@ -50,6 +124,9 @@ export const BOSSES: Boss[] = [
     icon: '🤖',
     color: '#8b5cf6',
     description: 'Digital overlord from the future',
+    abilities: BOSS_ABILITIES.cyberlord,
+    themeMusic: '/audio/cyber-theme.mp3',
+    criticalWords: CRITICAL_WORDS.cyberlord,
     wordPool: [
       'cyber','robot','android','artificial','intelligence','computer','data','code',
       'binary','digital','virtual','matrix','network','system','algorithm','program',
@@ -70,6 +147,26 @@ export const BOSSES: Boss[] = [
     icon: '🌳',
     color: '#22c55e',
     description: 'Ancient protector of the forest',
+    abilities: [
+      {
+        id: 'root_bind',
+        name: 'Root Bind',
+        description: 'Stuns guessing for 6 seconds',
+        cooldownMs: 50000,
+        effect: 'stun_guessing',
+        power: 6000
+      },
+      {
+        id: 'nature_heal',
+        name: 'Nature\'s Blessing',
+        description: 'Heals the boss for 20 HP',
+        cooldownMs: 70000,
+        effect: 'heal_boss',
+        power: 20
+      }
+    ],
+    themeMusic: '/audio/nature-theme.mp3',
+    criticalWords: CRITICAL_WORDS['nature-guardian'],
     wordPool: [
       'tree','forest','leaf','branch','root','trunk','bark','wood','timber','oak',
       'pine','maple','birch','willow','cedar','flower','rose','lily','sunflower','daisy',
@@ -89,6 +186,26 @@ export const BOSSES: Boss[] = [
     icon: '🚀',
     color: '#06b6d4',
     description: 'Intergalactic fleet commander',
+    abilities: [
+      {
+        id: 'laser_barrage',
+        name: 'Laser Barrage',
+        description: 'Drains 40 points from 4 random players',
+        cooldownMs: 42000,
+        effect: 'drain_points',
+        power: 40
+      },
+      {
+        id: 'warp_scramble',
+        name: 'Warp Scramble',
+        description: 'Scrambles word display for 8 seconds',
+        cooldownMs: 55000,
+        effect: 'scramble_word',
+        power: 8000
+      }
+    ],
+    themeMusic: '/audio/space-theme.mp3',
+    criticalWords: CRITICAL_WORDS['space-commander'],
     wordPool: [
       'space','star','planet','moon','sun','galaxy','universe','cosmos','orbit','rocket',
       'shuttle','spacecraft','satellite','station','astronaut','cosmonaut','pilot','commander',
@@ -109,6 +226,26 @@ export const BOSSES: Boss[] = [
     icon: '🎵',
     color: '#f59e0b',
     description: 'Master of all musical arts',
+    abilities: [
+      {
+        id: 'sonic_blast',
+        name: 'Sonic Blast',
+        description: 'Stuns guessing for 4 seconds',
+        cooldownMs: 38000,
+        effect: 'stun_guessing',
+        power: 4000
+      },
+      {
+        id: 'discord',
+        name: 'Discord',
+        description: 'Drains 25 points from 6 random players',
+        cooldownMs: 48000,
+        effect: 'drain_points',
+        power: 25
+      }
+    ],
+    themeMusic: '/audio/music-theme.mp3',
+    criticalWords: CRITICAL_WORDS['music-maestro'],
     wordPool: [
       'music','song','melody','harmony','rhythm','beat','tempo','note','chord','scale',
       'piano','guitar','violin','drums','trumpet','saxophone','flute','clarinet','harp',
@@ -121,188 +258,126 @@ export const BOSSES: Boss[] = [
     ]
   },
 
+  // 🆕 MEGA BOSSES (every 10th boss)
   {
-    id: 'storm-titan',
-    name: 'Storm Titan',
-    theme: 'Weather',
-    maxHp: 95,
-    currentHp: 95,
-    icon: '⛈️',
-    color: '#60a5fa',
-    description: 'Colossus that commands the skies',
+    id: 'world-ender',
+    name: 'World Ender',
+    theme: 'Apocalypse',
+    maxHp: 300,
+    currentHp: 300,
+    icon: '💀',
+    color: '#dc2626',
+    description: 'Harbinger of the end times',
+    isMegaBoss: true,
+    phase: 1,
+    maxPhases: 3,
+    abilities: [
+      {
+        id: 'apocalypse',
+        name: 'Apocalypse',
+        description: 'Drains 100 points from ALL players',
+        cooldownMs: 60000,
+        effect: 'drain_points',
+        power: 100
+      },
+      {
+        id: 'reality_break',
+        name: 'Reality Break',
+        description: 'Stuns guessing for 10 seconds',
+        cooldownMs: 80000,
+        effect: 'stun_guessing',
+        power: 10000
+      }
+    ],
+    themeMusic: '/audio/apocalypse-theme.mp3',
+    criticalWords: ['apocalypse', 'armageddon', 'cataclysm', 'extinction', 'oblivion'],
     wordPool: [
-      'storm','rain','thunder','lightning','hail','wind','gust','breeze','squall','gale',
-      'cloud','cumulus','nimbus','stratus','cirrus','front','pressure','barometer','forecast',
-      'climate','weather','downpour','shower','drizzle','mist','fog','rainbow','monsoon',
-      'cyclone','hurricane','tornado','tempest','flash','flood','umbrella','stormfront',
-      'sky','atmosphere','humidity','dew','frost','cold','heat','warmth','chill','blizzard',
-      'ice','snow','sleet','sunny','overcast','clear','meteorology','thunderhead'
+      'apocalypse','armageddon','cataclysm','destruction','chaos','void','darkness','death',
+      'extinction','oblivion','doom','ruin','devastation','annihilation','catastrophe',
+      'plague','famine','war','conquest','horseman','reaper','scythe','skull','bone',
+      'grave','cemetery','tombstone','epitaph','funeral','mourning','sorrow','despair',
+      'hopeless','endless','eternal','infinite','abyss','nightmare','terror','horror',
+      'fear','dread','panic','anxiety','madness','insanity','chaos','disorder','entropy'
     ]
   },
   {
-    id: 'pharaoh-of-sands',
-    name: 'Pharaoh of Sands',
-    theme: 'Desert',
-    maxHp: 100,
-    currentHp: 100,
-    icon: '🦂',
-    color: '#f59e0b',
-    description: 'Eternal ruler beneath the dunes',
+    id: 'cosmic-titan',
+    name: 'Cosmic Titan',
+    theme: 'Cosmic',
+    maxHp: 350,
+    currentHp: 350,
+    icon: '🌌',
+    color: '#7c3aed',
+    description: 'Ancient being from beyond the stars',
+    isMegaBoss: true,
+    phase: 1,
+    maxPhases: 3,
+    abilities: [
+      {
+        id: 'cosmic_storm',
+        name: 'Cosmic Storm',
+        description: 'Scrambles word and stuns for 8 seconds',
+        cooldownMs: 70000,
+        effect: 'scramble_word',
+        power: 8000
+      },
+      {
+        id: 'stellar_drain',
+        name: 'Stellar Drain',
+        description: 'Drains 80 points from 5 random players',
+        cooldownMs: 55000,
+        effect: 'drain_points',
+        power: 80
+      }
+    ],
+    themeMusic: '/audio/cosmic-theme.mp3',
+    criticalWords: ['universe', 'infinity', 'eternity', 'transcendence', 'omnipotent'],
     wordPool: [
-      'desert','dune','sand','oasis','mirage','scarab','scorpion','camel','caravan','nomad',
-      'pyramid','sphinx','pharaoh','tomb','mummy','sarcophagus','hieroglyph','papyrus',
-      'sun','heat','arid','parch','thirst','water','well','date','palm','market','spice',
-      'trade','silk','incense','gold','treasure','temple','obelisk','river','nile',
-      'storm','sandstorm','wind','sunrise','sunset','horizon','star','constellation',
-      'ancient','legend','curse','ritual','scar','relic'
-    ]
-  },
-  {
-    id: 'frost-warden',
-    name: 'Frost Warden',
-    theme: 'Arctic',
-    maxHp: 105,
-    currentHp: 105,
-    icon: '🧊',
-    color: '#67e8f9',
-    description: 'Keeper of the frozen frontier',
-    wordPool: [
-      'ice','snow','frost','glacier','icicle','blizzard','whiteout','polar','arctic','tundra',
-      'permafrost','sleet','hail','aurora','borealis','sled','dog','huskie','seal','walrus',
-      'penguin','polarbear','iceberg','drift','pack','crevasse','freeze','cold','subzero',
-      'windchill','north','igloo','floe','snowflake','snowdrift','storm','floe','icefield',
-      'frostbite','icelens','glaze','slush','winter','chill','northern','midnight','sun'
-    ]
-  },
-  {
-    id: 'shadow-count',
-    name: 'Shadow Count',
-    theme: 'Gothic',
-    maxHp: 100,
-    currentHp: 100,
-    icon: '🦇',
-    color: '#9333ea',
-    description: 'Noble of night and whispers',
-    wordPool: [
-      'shadow','night','moon','bat','fang','cloak','castle','crypt','coffin','grave',
-      'candle','chandelier','mirror','reflection','mist','fog','cobweb','raven','crow',
-      'gargoyle','catacomb','gloom','nocturne','velvet','silk','ball','waltz','masquerade',
-      'blood','thrall','charm','curse','hex','potion','alchemy','elixir','lantern',
-      'midnight','howl','wolf','owl','lurk','shiver','cold','eerie','haunt','specter'
-    ]
-  },
-  {
-    id: 'pirate-queen',
-    name: 'Pirate Queen',
-    theme: 'Pirates',
-    maxHp: 90,
-    currentHp: 90,
-    icon: '🏴‍☠️',
-    color: '#eab308',
-    description: 'Ruler of tides and treasure',
-    wordPool: [
-      'pirate','ship','deck','mast','sail','rigging','helm','compass','map','island',
-      'treasure','gold','silver','coin','doubloon','chest','parrot','rum','grog','crew',
-      'captain','firstmate','anchor','harbor','port','cannon','broadside','plank','raider',
-      'privateer','corsair','buccaneer','skull','crossbones','flag','spyglass','reef','shoal',
-      'tide','current','storm','squall','shanty','harpoon','net','hook','pegleg','eyepatch'
-    ]
-  },
-  {
-    id: 'shogun-of-steel',
-    name: 'Shogun of Steel',
-    theme: 'Samurai',
-    maxHp: 110,
-    currentHp: 110,
-    icon: '🎎',
-    color: '#ef4444',
-    description: 'Warlord of iron discipline',
-    wordPool: [
-      'samurai','katana','armor','helm','banner','dojo','sensei','apprentice','ronin','clan',
-      'shrine','temple','cherry','blossom','garden','bridge','bamboo','tea','kimono',
-      'tatami','gate','torii','scroll','calligraphy','duty','honor','oath','code','discipline',
-      'battle','strategy','tactics','spear','bow','arrow','drum','horse','camp','castle',
-      'river','mountain','valley','forest','mist','dawn','sunrise'
-    ]
-  },
-  {
-    id: 'trickster-ai',
-    name: 'Trickster AI',
-    theme: 'Cyberpunk',
-    maxHp: 85,
-    currentHp: 85,
-    icon: '🧠',
-    color: '#22d3ee',
-    description: 'Glitch-born mind in neon',
-    wordPool: [
-      'neon','cyber','hacker','glitch','matrix','net','datastream','firewall','cipher','codec',
-      'avatar','implant','augment','chrome','city','alley','rain','noir','synth','pixel',
-      'drone','scanner','overlay','hud','rig','socket','port','daemon','sandbox','kernel',
-      'packet','latency','bandwidth','uplink','downlink','render','shader','vertex','ray',
-      'decode','compile','runtime','script','trigger','pulse','loop','stack','buffer'
-    ]
-  },
-  {
-    id: 'thunder-jarl',
-    name: 'Thunder Jarl',
-    theme: 'Norse',
-    maxHp: 115,
-    currentHp: 115,
-    icon: '⚡',
-    color: '#fde047',
-    description: 'Chieftain under storm and stone',
-    wordPool: [
-      'thunder','storm','oak','hammer','forge','anvil','rune','saga','mead','longhouse',
-      'shield','axe','spear','helm','cloak','fjord','cliff','ice','snow','wolf',
-      'raven','valkyrie','giant','yew','ash','ship','oar','sail','hall','hearth',
-      'war','honor','oath','quest','trial','feast','horn','banner','ember','spark',
-      'mountain','stone','river','mist','dawn','twilight'
-    ]
-  },
-  {
-    id: 'western-marshal',
-    name: 'Western Marshal',
-    theme: 'Western',
-    maxHp: 95,
-    currentHp: 95,
-    icon: '🤠',
-    color: '#f97316',
-    description: 'Law and legend on the frontier',
-    wordPool: [
-      'frontier','canyon','mesa','desert','dust','trail','camp','saloon','piano','card',
-      'horse','saddle','stirrup','bridle','lasso','rope','spurs','hat','boots','coat',
-      'marshal','sheriff','deputy','posse','wanted','poster','stagecoach','telegraph',
-      'rail','track','station','water','well','windmill','barn','corral','herd','cattle',
-      'bison','buffalo','prairie','sunset','horizon','star','tumbleweed'
-    ]
-  },
-  {
-    id: 'chef-supreme',
-    name: 'Chef Supreme',
-    theme: 'Cuisine',
-    maxHp: 90,
-    currentHp: 90,
-    icon: '👨‍🍳',
-    color: '#84cc16',
-    description: 'Alchemist of flavor and fire',
-    wordPool: [
-      'kitchen','chef','cook','bake','roast','grill','simmer','saute','fry','steam',
-      'recipe','spice','herb','garlic','onion','ginger','pepper','salt','butter',
-      'flour','sugar','egg','milk','cream','dough','yeast','sauce','stock','broth',
-      'knife','pan','pot','oven','stove','ladle','whisk','bowl','plate','platter',
-      'garnish','taste','sweet','sour','salty','bitter','umami','serve','feast'
+      'universe','cosmos','infinity','eternity','transcendence','omnipotent','divine',
+      'celestial','stellar','galactic','nebula','quasar','pulsar','magnetar','supernova',
+      'hypernova','singularity','spacetime','dimension','multiverse','parallel','quantum',
+      'energy','matter','antimatter','dark','void','vacuum','gravity','relativity',
+      'wormhole','portal','gateway','bridge','connection','link','bond','unity','harmony',
+      'balance','equilibrium','order','chaos','creation','destruction','beginning','end'
     ]
   }
 ];
 
-// Utilities remain the same
+// Utilities remain the same but enhanced
 export function getRandomBosses(count: number, exclude?: string[]): Boss[] {
   const availableBosses = BOSSES.filter(boss => !exclude?.includes(boss.id));
   const shuffled = [...availableBosses].sort(() => Math.random() - 0.5);
-  return shuffled.slice(0, count).map(boss => ({ ...boss, currentHp: boss.maxHp }));
+  return shuffled.slice(0, count).map(boss => ({ 
+    ...boss, 
+    currentHp: boss.maxHp,
+    lastAttackTime: 0,
+    isEnraged: false
+  }));
 }
 
 export function getBossById(id: string): Boss | undefined {
   const boss = BOSSES.find(b => b.id === id);
-  return boss ? { ...boss, currentHp: boss.maxHp } : undefined;
+  return boss ? { 
+    ...boss, 
+    currentHp: boss.maxHp,
+    lastAttackTime: 0,
+    isEnraged: false
+  } : undefined;
+}
+
+// 🆕 Get mega boss for every 10th encounter
+export function getMegaBoss(bossCount: number): Boss | null {
+  if (bossCount % 10 !== 0) return null;
+  
+  const megaBosses = BOSSES.filter(b => b.isMegaBoss);
+  if (megaBosses.length === 0) return null;
+  
+  const chosen = megaBosses[Math.floor(Math.random() * megaBosses.length)];
+  return {
+    ...chosen,
+    currentHp: chosen.maxHp,
+    lastAttackTime: 0,
+    isEnraged: false,
+    phase: 1
+  };
 }

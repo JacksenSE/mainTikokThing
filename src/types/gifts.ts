@@ -17,7 +17,8 @@ export type GiftEffectType =
   | "DoublePoints"
   | "RankSafeguard"
   | "VoteBoost"
-  | "RerollSecret";
+  | "RerollSecret"
+  | "SpawnAlly";  // 🆕 New effect type
 
 export type QueuedEffect =
   | { type: "RevealLetter" }
@@ -27,7 +28,8 @@ export type QueuedEffect =
   | { type: "DoublePoints"; username: string; durationMs: number }
   | { type: "RankSafeguard"; username: string; durationMs: number }
   | { type: "VoteBoost"; username: string }
-  | { type: "RerollSecret" };
+  | { type: "RerollSecret" }
+  | { type: "SpawnAlly"; username: string; diamonds: number };  // 🆕 New effect
 
 export type GiftBalance = {
   base: number;                 // base factor for GP formula
